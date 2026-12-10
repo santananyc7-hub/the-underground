@@ -2,6 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Send plain-http visitors to the secure address. GitHub's "Enforce HTTPS" does this
+         at the server, but it switches itself off whenever the certificate is reissued. -->
+    <script>
+      if (location.protocol === 'http:' && /(^|\.)undernyc\.com$/.test(location.hostname)) {
+        location.replace('https://undernyc.com' + location.pathname + location.search + location.hash)
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
